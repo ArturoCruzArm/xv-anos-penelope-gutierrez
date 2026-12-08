@@ -829,7 +829,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Red de seguridad: si el websocket se cae o el navegador no lo
     // soporta, un refresco periódico mantiene todo sincronizado.
     if (sbDisponible) {
-        setInterval(() => { loadSelections(true); }, 20000);
+        setInterval(() => { if (document.hidden) return; loadSelections(true); }, 120000); // Disk IO: antes 20-30 s
     }
     // Al volver a la pestaña, ponerse al día de inmediato.
     document.addEventListener('visibilitychange', () => {
